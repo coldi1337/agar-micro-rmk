@@ -1,0 +1,79 @@
+--- a/rmk/src/channel.rs
++++ b/rmk/src/channel.rs
+@@ -71,7 +71,7 @@
+ /// A profile command from the keyboard or host.
+ #[cfg(feature = "_ble")]
+ #[derive(Debug)]
+-pub(crate) enum BleProfileAction {
++pub enum BleProfileAction {
+     Switch(u8),
+     /// Disconnect a profile. The selected profile then waits for a new host and keeps its bond until one pairs.
+     Disconnect(u8),
+@@ -82,6 +82,17 @@
+ }
+ 
+ #[cfg(feature = "_ble")]
++pub async fn request_profile(action: BleProfileAction) {
++    use BleProfileAction::*;
++    if let Switch(n) | Disconnect(n) | ClearBond(Some(n)) = action
++        && n as usize >= crate::NUM_BLE_PROFILES
++    {
++        return;
++    }
++    BLE_PROFILE_CHANNEL.send(action).await;
++}
++
++#[cfg(feature = "_ble")]
+ pub(crate) static BLE_PROFILE_CHANNEL: Channel<RawMutex, BleProfileAction, 1> = Channel::new();
+ 
+ /// Global flag indicating BLE passkey entry mode is active.
+--- a/rmk/src/keyboard.rs
++++ b/rmk/src/keyboard.rs
+@@ -144,6 +144,7 @@
+     /// Any key event cancels a pending hold.
+     #[cfg(feature = "_ble")]
+     user_hold: UserHold,
++    external_user_keys: bool,
+ 
+     /// Caps Word state machine
+     caps_word: CapsWordState,
+@@ -178,6 +179,12 @@
+ }
+ 
+ impl<'a> Keyboard<'a> {
++    /// Publish user actions normally but leave their handling to an ActionEvent subscriber.
++    pub fn with_external_user_keys(mut self) -> Self {
++        self.external_user_keys = true;
++        self
++    }
++
+     pub fn new(keymap: &'a KeyMap<'a>) -> Self {
+         let now = Instant::now();
+         Keyboard {
+@@ -190,6 +197,7 @@
+             osm_state: OneShotState::default(),
+             #[cfg(feature = "_ble")]
+             user_hold: UserHold::Idle(now),
++            external_user_keys: false,
+             caps_word: CapsWordState::default(),
+             macro_due: Instant::from_ticks(0),
+             macro_holds_queue: false,
+@@ -640,6 +648,7 @@
+             Action::Light(_light_action) => warn!("Light control is not supported"),
+             Action::KeyboardControl(c) => self.process_action_keyboard_control(c, event).await,
+             Action::Special(special_key) => warn!("SpecialKey variant not supported: {:?}", special_key),
++            Action::User(_) if self.external_user_keys => {}
+             Action::User(id) => self.process_user(id, event).await,
+             Action::TriLayerLower | Action::TriLayerUpper => {
+                 self.keymap
+--- a/rmk/src/state.rs
++++ b/rmk/src/state.rs
+@@ -153,7 +153,7 @@
+ 
+ /// Persistence is the caller's responsibility: `storage::store` the new
+ /// `ConnectionType`.
+-pub(crate) fn set_preferred_connection(t: ConnectionType) {
++pub fn set_preferred_connection(t: ConnectionType) {
+     update_status(|c| c.preferred = t);
+ }
+ 

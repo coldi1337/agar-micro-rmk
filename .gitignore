@@ -1,0 +1,12 @@
+/target/
+/.rmk/
+/backup/
+/recovery/
+/dist/
+*.uf2
+*.UF2
+*.zip
+__pycache__/
+*.pyc
+.env
+/target-policy-tests
