@@ -1,5 +1,7 @@
 # KBDfans Agar Micro BLE · RMK 0.4.0 mit Vial
 
+[Schritt für Schritt von ZMK zu RMK](docs/Portierung.md) · [Firmware und Layout herunterladen](https://github.com/coldi1337/agar-micro-rmk/releases/tag/v0.4.0) · [English README](README.md)
+
 Inoffizielle Firmware für die Agar Micro BLE mit 42 Tasten, Klink nRF52840 und USB-ID `9d5b:2660`. Die vier aus ZMK Studio übernommenen Ebenen sind in der Firmware enthalten. Auf Ebene 3 liegen jetzt drei Funktionen auf zuvor transparenten Positionen. Esc schaltet im Akkubetrieb aus, die beiden B-Tasten zeigen Akku und Bluetooth-Profil an.
 
 ![Profilwahl, LED-Abfragen und Neustart](Tasten.svg)
@@ -59,8 +61,8 @@ Esc mit Shift oder Super ergibt die Grave-Taste. Nur die rechte Umschalttaste bl
 
 Unter Linux im Projektordner ausführen. Dafür ist Zugriff auf das Vial-hidraw-Gerät erforderlich. Während der Prüfung keine Änderungen in der App vornehmen.
 
-    python verify.py --status
-    python verify.py
+    python3 verify.py --status
+    python3 verify.py
 
 Der erste Aufruf liest Firmwareversion, Laufzeit, Spannung, geschätzten Akkustand, USB-Strom, Bluetooth-Profil, Kopplung, Verbindung und bevorzugten Transport aus. Der zweite vergleicht zusätzlich alle vier Ebenen, Versionskombination, Makro und Zeitfenster mit der mitgelieferten Belegung. Mit `--layout DATEI.vil` kann eine andere numerische Datei aus `convert.py` geprüft werden. Exporte der Vial-App mit symbolischen Tastencodes bitte in der App öffnen.
 
@@ -88,13 +90,15 @@ Zum Wiederherstellen von ZMK die passende Original-UF2 von OpenKBD auf KLINK-BOO
 
 Benötigt werden Rust stable mit `thumbv7em-none-eabihf`, rustfmt, arm-none-eabi-gcc samt Newlib und Binutils, libclang mit passenden Headern, Python ab 3.11 und Git.
 
+    rustup target add thumbv7em-none-eabihf
+    rustup component add rustfmt
     sh prepare.sh
-    python convert.py
+    python3 convert.py
     cargo fmt --check
     rustc --edition=2024 --test src/policy.rs -o /tmp/agar-policies
     /tmp/agar-policies
     cargo build --release --locked
-    python package.py
+    python3 package.py
 
 `prepare.sh` lädt die festgelegte [RMK-Revision](https://github.com/rmk-rs/rmk/tree/89080eef6b0cd905d9cee2051d0f9ca1ff5e73e9/examples/use_rust/nrf52840_ble) oder verwendet mit `RMK_SOURCE=/pfad/zum/rmk-repo sh prepare.sh` einen lokalen Git-Checkout. Es prüft Revision und Patch anhand einer Markierung und der Rückwärtsanwendbarkeit des Patches. `agar.patch` stellt die Anbindung für die Profilwahl, die Transportwahl und die eigenen Tasten bereit. Die Tastaturfunktionen stehen in `src/board.rs`, `src/matrix.rs` und `src/policy.rs`.
 
