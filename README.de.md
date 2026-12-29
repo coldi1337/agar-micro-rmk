@@ -53,6 +53,12 @@ In Vial heißen die beiden Funktionen **Battery LED** und **BT LED**. Bei einer 
 - Die Messung mittelt acht ADC-Werte alle 15 Sekunden an USB und alle 60 Sekunden im Akkubetrieb. Die lineare Schätzung reicht von 3450 bis 4200 mV. Eine Messung am Ladekabel eignet sich nur bedingt zur Bestimmung des Ladezustands. Der Korrekturwert `OFFSET_MV` in `src/policy.rs` bleibt bis zum Vergleich mit einer unabhängigen Spannungsmessung auf null.
 - Der Schiebeschalter schaltet den Akku. Zum [Laden den Akku einschalten](https://github.com/openkbd/openkbd.github.io/blob/master/zmk/device/zmk-battery.md).
 
+## Ebene 3 in Vial
+
+![Vial mit USB, Bluetooth-Profilen und beiden LED-Abfragen](docs/vial-layer-3.png)
+
+*Ansicht aus dem [Vial-Editor](https://github.com/vial-kb/vial-gui), offline aus der mitgelieferten Belegung erzeugt. Die beiden B-Tasten in der Mitte zeigen die LED-Funktionen.*
+
 ## Vial und Prüfung
 
 Die mitgelieferte `Agar-Micro.vil` ist zum Wiederherstellen über **File → Load layout** gedacht. Nach einer frischen Installation ist kein Import nötig. Vor dem Laden eigene Änderungen sichern, denn die Datei enthält auch Makros, Combos und die Combo-Zeit. Die letzte Position auf Ebene 1 übernimmt Pfeil runter von der Basis, da die ursprüngliche ZMK-Zuordnung dort leer war.

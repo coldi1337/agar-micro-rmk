@@ -4,6 +4,10 @@
 
 Unofficial firmware for the **42-key KBDfans Agar Micro BLE** with the Klink nRF52840 controller. Remap four layers over USB with [Vial](https://get.vial.today/), switch between three Bluetooth hosts, and check the battery or selected profile with the status LED.
 
+![Layer 3 in Vial, including USB, Bluetooth profiles and the two LED buttons](docs/vial-layer-3.png)
+
+*Layer 3 in the [Vial keymap editor](https://github.com/vial-kb/vial-gui), rendered offline from the release layout. Hold ≡ below Enter to use these keys.*
+
 ## What changed
 
 We read the four layers and physical layout from the original ZMK keyboard, mapped the two 74HC595 shift registers to a 4 × 12 matrix, and generated both the RMK keymap and the Vial layout from the same data. The port adds power-off and LED queries on three previously transparent keys. The [step-by-step project log in German](docs/Portierung.md) covers the wiring, memory map, layout conversion, build, recovery and hardware checks.
