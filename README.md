@@ -1,8 +1,10 @@
 # Agar Micro BLE · RMK + Vial
 
-[Porting guide](docs/porting.md) · [Firmware and layout](https://github.com/coldi1337/agar-micro-rmk/releases/tag/v0.4.0)
+**[Download the firmware ZIP](https://github.com/coldi1337/agar-micro-rmk/releases/latest/download/Agar-Micro-RMK.zip)** · [UF2 only](https://github.com/coldi1337/agar-micro-rmk/releases/latest/download/Agar-Micro-RMK.uf2) · [Vial layout](https://github.com/coldi1337/agar-micro-rmk/releases/latest/download/Agar-Micro.vil) · [Release notes](https://github.com/coldi1337/agar-micro-rmk/releases/latest)
 
 Unofficial firmware for the **42-key KBDfans Agar Micro BLE** with the Klink nRF52840 controller. Remap four layers over USB with [Vial](https://get.vial.today/), switch between three Bluetooth hosts, and check the battery or selected profile with the status LED.
+
+**First installation?** Extract the ZIP and open `START-HERE.txt`. The ZIP includes the firmware, Vial layout, key guide and checksums. [Check your board before flashing](#before-flashing). The firmware already contains the four layers.
 
 ![Layer 3 in Vial, including USB, Bluetooth profiles and the two LED buttons](docs/vial-layer-3.png)
 
@@ -16,7 +18,7 @@ We read the four layers and physical layout from the original ZMK keyboard, mapp
 
 Use this build only with **KLINK-BOOT**, board ID **nRF52840-Klink-v1.0** and SoftDevice **S140 6.1.1**. Confirm these values in `INFO_UF2.TXT`. Save your layout and get a matching [stock firmware image](https://github.com/openkbd/zmk-config-agar-micro-ble/releases/tag/fw_261112) first. Be prepared to pair your Bluetooth devices again.
 
-1. Download `Agar-Micro-RMK.uf2`, `Agar-Micro.vil` and `SHA256SUMS` from the same release. Run `sha256sum -c SHA256SUMS` in the download directory.
+1. Extract the [firmware ZIP](https://github.com/coldi1337/agar-micro-rmk/releases/latest/download/Agar-Micro-RMK.zip). On Linux, run `sha256sum -c SHA256SUMS` in the extracted folder to verify the UF2 and Vial files.
 2. Hold **Tab** and the **left B** for at least three seconds, then release both. For [hardware recovery](https://github.com/openkbd/openkbd.github.io/blob/master/zmk/bootloader/README.md), disconnect USB, switch the battery off, hold Esc while connecting USB and release Esc when the LED pulses green.
 3. Copy **only the UF2** to KLINK-BOOT. Start promptly as the drive disappears after about 30 seconds. If the window is almost over, enter the bootloader again first.
 4. After the keyboard restarts, turn the battery back on. Open Vial over USB. Hold Esc and Backspace together if prompted to unlock. The default layout is built in. Loading the Vial file also replaces macros, combos and their timing.

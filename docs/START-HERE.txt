@@ -1,0 +1,70 @@
+Agar Micro BLE · RMK + Vial · v0.4.0
+====================================
+
+Unofficial firmware for the 42-key KBDfans Agar Micro BLE with a Klink
+nRF52840 controller. Check the board before installing.
+
+1. Prepare
+----------
+Extract the ZIP to your computer. Save your current keymap and keep a
+matching stock UF2 ready for recovery. In Vial, use File → Save layout.
+After switching from ZMK, you may need to pair Bluetooth devices again.
+
+The UF2 includes all four layers. The .vil file is an optional backup
+of the default layout. To verify both files on Linux, open a terminal
+in the extracted folder and run
+
+    sha256sum -c SHA256SUMS
+
+2. Identify your board
+----------------------
+Connect USB. Hold Tab (left of A), press and hold the left B (next to V)
+for at least three seconds, then release both keys. Open INFO_UF2.TXT on
+the KLINK-BOOT drive and confirm both values.
+
+    Board-ID: nRF52840-Klink-v1.0
+    SoftDevice: S140 6.1.1
+
+Stop if either value differs. The drive disappears after about 30 seconds.
+Let the keyboard restart before the next step.
+
+3. Flash
+--------
+Have Agar-Micro-RMK.uf2 ready to copy. Re-enter the bootloader as above.
+As soon as KLINK-BOOT appears, copy ONLY Agar-Micro-RMK.uf2 to that drive.
+Keep USB connected. The keyboard restarts automatically.
+
+Open Vial over USB and select Agar Micro RMK. To unlock, hold Esc and
+Backspace together when prompted. File → Load layout replaces your current
+keymap, macros and combos. Skip that step for a fresh installation.
+
+4. Use the keyboard
+-------------------
+Open key-guide.svg in a browser to see the key positions.
+Hold the black ≡ key below Enter and tap one of these keys.
+
+    H          Prefer USB
+    J / K / L  Bluetooth profile 1 / 2 / 3, one host per profile
+    Left B     Battery level, from one red flash to four green flashes
+    Right B    Selected profile, one to three flashes
+
+Holding J, K or L for three seconds with ≡ clears that profile's pairing.
+
+5. Recover
+----------
+If the bootloader shortcut is unavailable, disconnect USB, switch off
+the battery, hold Esc and reconnect USB. Release Esc when the LED pulses
+green. Check the board ID, then flash the matching stock UF2 to return
+to ZMK. Turn the battery switch back on for charging and wireless use.
+
+Vial desktop app
+https://get.vial.today/
+
+Stock firmware used on the test board
+https://github.com/openkbd/zmk-config-agar-micro-ble/releases/tag/fw_261112
+
+Installation, recovery and hardware checks
+https://github.com/coldi1337/agar-micro-rmk/blob/main/docs/porting.md
+
+Tested on one keyboard. Battery readings are estimates. Extended sleep,
+reconnection after long idle periods and battery life need further testing.

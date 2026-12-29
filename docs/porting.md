@@ -1,6 +1,6 @@
 # Porting the Agar Micro BLE from ZMK to RMK and Vial
 
-[README](../README.md) · [Download v0.4.0](https://github.com/coldi1337/agar-micro-rmk/releases/tag/v0.4.0)
+[README](../README.md) · [Download v0.4.0 (ZIP)](https://github.com/coldi1337/agar-micro-rmk/releases/download/v0.4.0/Agar-Micro-RMK.zip)
 
 This guide covers the **42-key KBDfans Agar Micro BLE with a Klink nRF52840 controller**. We transferred the four original layers, added USB remapping through Vial and tested three Bluetooth profiles with separate hosts.
 
@@ -107,8 +107,8 @@ python3 package.py
 
 ## 6. Flash the firmware
 
-1. Download `Agar-Micro-RMK.uf2`, `Agar-Micro.vil` and `SHA256SUMS` from the [pre-release](https://github.com/coldi1337/agar-micro-rmk/releases/tag/v0.4.0) into one directory. You can skip the source archives when using the prebuilt firmware.
-2. In that directory, run `sha256sum -c SHA256SUMS`. Both release files should pass.
+1. Download the [v0.4.0 firmware ZIP](https://github.com/coldi1337/agar-micro-rmk/releases/download/v0.4.0/Agar-Micro-RMK.zip), extract it and open `START-HERE.txt`. The two GitHub archives labeled “Source code” are for building from source.
+2. On Linux, run `sha256sum -c SHA256SUMS` in the extracted folder. Both the UF2 and the Vial layout should pass.
 3. Have the UF2 ready. Enter the bootloader again as described in [step 2](#2-identify-the-bootloader). Start copying as soon as KLINK-BOOT appears. Copy only the UF2 and leave USB connected during the transfer.
 4. After the automatic restart, look for **Agar Micro RMK**. Turn the battery switch back on if you used the hardware recovery method.
 
