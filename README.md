@@ -53,11 +53,9 @@ A single white battery flash indicates an unavailable reading. The charge estima
 
 ![Agar Micro shortcuts for USB, Bluetooth, LED signals and restart](docs/key-guide.svg)
 
-## Testing and limitations
+## Testing
 
-USB, Vial, all four layers and both LED queries were checked on one Agar Micro BLE. All three profiles were tested with separate hosts on v0.3.0. Profile 1 reconnected after updating to v0.4.0. Initial Linux pairing took several attempts. Long-term battery life, wake after 30 minutes idle on battery, and reconnect after extended sleep still need testing.
-
-On Linux, use `python3 verify.py --status` with USB connected and access to the Vial hidraw interface. Run `python3 verify.py` for a comparison against the supplied layout before remapping keys.
+USB, Vial, all four layers and both LED queries were checked on one Agar Micro BLE. All three profiles were tested with separate hosts on v0.3.0.
 
 ## Build from source
 
