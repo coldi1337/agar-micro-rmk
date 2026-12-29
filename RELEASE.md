@@ -6,9 +6,9 @@ Unofficial RMK firmware for the 42-key KBDfans Agar Micro BLE. Requires the Klin
 - Hold ≡ below Enter and tap the left B for battery level or the right B for the selected Bluetooth profile.
 - The included Vial layout is already built into the UF2.
 
-Back up your layout and check the board ID before copying the UF2. See the [installation and recovery guide](https://github.com/coldi1337/agar-micro-rmk/blob/v0.4.0/README.md) or [German instructions](https://github.com/coldi1337/agar-micro-rmk/blob/v0.4.0/README.de.md).
+Back up your layout and confirm the board ID in `INFO_UF2.TXT` before flashing. Read the [installation and recovery instructions](https://github.com/coldi1337/agar-micro-rmk/blob/main/README.md#before-flashing) or follow the [full ZMK to RMK porting guide](https://github.com/coldi1337/agar-micro-rmk/blob/main/docs/porting.md).
 
-For a walkthrough from ZMK to RMK, see [Portierung und Wiederherstellung](https://github.com/coldi1337/agar-micro-rmk/blob/v0.4.0/docs/Portierung.md). Download the UF2, Vial layout and SHA256SUMS below and run `sha256sum -c SHA256SUMS` before flashing.
+Download `Agar-Micro-RMK.uf2`, `Agar-Micro.vil` and `SHA256SUMS` below and run `sha256sum -c SHA256SUMS` before flashing.
 
 Tested on one keyboard. Initial Linux Bluetooth pairing took several attempts. Battery percentages are estimates. Extended sleep, reconnect and battery life still need longer tests.
 

@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1450" height="855" viewBox="0 0 1450 855">
-<title>Agar Micro · Profilwahl, LED-Abfragen und Neustart</title>
-<desc>Die Taste mit drei Strichen unter Enter halten und H für USB oder J, K oder L für Bluetooth antippen. Mit ≡ und linkem B den Akku abfragen, mit ≡ und rechtem B das Profil. Tab und linkes B für Neustart.</desc>
+<title>Agar Micro · Connections, LED signals and restart</title>
+<desc>Hold ≡ below Enter and tap H for USB or J, K or L for Bluetooth. Tap the left B with ≡ to check the battery or the right B to check the profile. Hold Tab and tap the left B to restart.</desc>
 <rect width="1450" height="855" rx="35" fill="#171421"/>
 <g font-family="DejaVu Sans,sans-serif" fill="#fbf8ff">
 <text x="52" y="62" font-size="35" font-weight="bold">Agar Micro</text>
-<text x="1396" y="60" font-size="24" fill="#ccbce4" text-anchor="end">RMK 0.4.0   /   Verbindungen und LED-Abfragen</text>
+<text x="1396" y="60" font-size="24" fill="#ccbce4" text-anchor="end">RMK 0.4.0   /   Connections and LED signals</text>
 <rect x="24" y="99" width="1402" height="506" rx="60" fill="#9273c0"/>
 <g transform="translate(35 118)" text-anchor="middle" font-weight="bold">
 <g transform="rotate(0.0 0 0) translate(50 0)">
@@ -151,12 +151,12 @@
     <rect x="4" y="10" width="92" height="88" rx="16" fill="#4a3867"/>
     <rect x="4" y="3" width="92" height="88" rx="16" fill="#ffe889"/>
     <text x="50.0" y="43" font-size="35" fill="#191622">B</text>
-    <text x="50.0" y="73" font-size="21" fill="#191622">Akku</text></g>
+    <text x="50.0" y="73" font-size="19" fill="#191622">Battery</text></g>
 <g transform="rotate(-12.0 800 130) translate(707 257)">
     <rect x="4" y="10" width="92" height="88" rx="16" fill="#4a3867"/>
     <rect x="4" y="3" width="92" height="88" rx="16" fill="#ffe889"/>
     <text x="50.0" y="43" font-size="35" fill="#191622">B</text>
-    <text x="50.0" y="73" font-size="21" fill="#191622">Profil</text></g>
+    <text x="50.0" y="73" font-size="21" fill="#191622">Profile</text></g>
 <g transform="rotate(-9.0 900 115) translate(816 242)">
     <rect x="4" y="10" width="92" height="88" rx="16" fill="#4a3867"/>
     <rect x="4" y="3" width="92" height="88" rx="16" fill="#f9f4e9"/>
@@ -219,10 +219,10 @@
     <text x="50.0" y="73" font-size="21" fill="#fdf8f3"></text></g>
 </g>
 <circle cx="64" cy="637" r="13" fill="#7df1d5"/>
-<text x="98" y="647" font-size="28">≡ unter Enter halten und H für USB oder J, K, L für Bluetooth 1, 2, 3 kurz antippen.</text>
+<text x="98" y="647" font-size="28">Hold ≡ below Enter and tap H for USB or J, K or L for Bluetooth profiles 1, 2 or 3.</text>
 <circle cx="64" cy="697" r="13" fill="#ffe889"/>
-<text x="98" y="707" font-size="28">≡ + linkes B zeigt den Akku in Vierteln. ≡ + rechtes B zeigt die Profilnummer.</text>
-<text x="98" y="750" font-size="23" fill="#d9cdeb">Akku   1× Rot  ·  2× Gelb  ·  3× Cyan  ·  4× Grün    |    Profil   1× Gelb  ·  2× Cyan  ·  3× Magenta</text>
+<text x="98" y="707" font-size="28">Hold ≡ and tap the left B for battery level or the right B for the selected profile.</text>
+<text x="98" y="750" font-size="23" fill="#d9cdeb">Battery   1× Red · 2× Yellow · 3× Cyan · 4× Green   |   Profile   1× Yellow · 2× Cyan · 3× Magenta</text>
 <circle cx="64" cy="795" r="13" fill="#ffc279"/>
-<text x="98" y="805" font-size="28">Tab links neben A halten und das B neben V kurz antippen, um neu zu starten.</text>
+<text x="98" y="805" font-size="28">To restart, hold Tab (left of A) and briefly tap the left B (next to V).</text>
 </g></svg>

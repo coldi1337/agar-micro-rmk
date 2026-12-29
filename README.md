@@ -1,6 +1,6 @@
 # Agar Micro BLE · RMK + Vial
 
-[Deutsche Anleitung](README.de.md) · [Portierung von ZMK zu RMK](docs/Portierung.md) · [Firmware and layout](https://github.com/coldi1337/agar-micro-rmk/releases/tag/v0.4.0)
+[Porting guide](docs/porting.md) · [Firmware and layout](https://github.com/coldi1337/agar-micro-rmk/releases/tag/v0.4.0)
 
 Unofficial firmware for the **42-key KBDfans Agar Micro BLE** with the Klink nRF52840 controller. Remap four layers over USB with [Vial](https://get.vial.today/), switch between three Bluetooth hosts, and check the battery or selected profile with the status LED.
 
@@ -10,7 +10,7 @@ Unofficial firmware for the **42-key KBDfans Agar Micro BLE** with the Klink nRF
 
 ## What changed
 
-We read the four layers and physical layout from the original ZMK keyboard, mapped the two 74HC595 shift registers to a 4 × 12 matrix, and generated both the RMK keymap and the Vial layout from the same data. The port adds power-off and LED queries on three previously transparent keys. The [step-by-step project log in German](docs/Portierung.md) covers the wiring, memory map, layout conversion, build, recovery and hardware checks.
+We read the four layers and physical layout from the original ZMK keyboard, mapped the two 74HC595 shift registers to a 4 × 12 matrix, and generated both the RMK keymap and the Vial layout from the same data. The port adds power-off and LED queries on three previously transparent keys. The [step-by-step guide](docs/porting.md) covers the wiring, memory map, layout conversion, build, recovery and hardware checks.
 
 ## Before flashing
 
@@ -38,6 +38,8 @@ To restore ZMK, repeat the same process with the matching stock UF2. The public 
 
 **Holding J, K or L for three seconds with ≡ clears that profile's pairing.** Use a different host for each profile. Press Q and Backspace together in an empty editor to type the version macro.
 
+## LED signals
+
 | Flashes | Battery | Bluetooth profile |
 |---|---|---|
 | 1 | Red · 0–25% | Yellow · 1 |
@@ -47,7 +49,7 @@ To restore ZMK, repeat the same process with the matching stock UF2. The public 
 
 A single white battery flash indicates an unavailable reading. The charge estimate is voltage based and can read high while charging. The profile query leaves the preferred transport unchanged.
 
-![Agar Micro key positions with German legends](Tasten.svg)
+![Agar Micro shortcuts for USB, Bluetooth, LED signals and restart](docs/key-guide.svg)
 
 ## Testing and limitations
 
@@ -57,7 +59,7 @@ On Linux, use `python3 verify.py --status` with USB connected and access to the 
 
 ## Build from source
 
-Use stable Rust with rustfmt, Python 3.11+, Git, ARM GNU binutils, arm-none-eabi-gcc with Newlib, and libclang with ARM headers. The release was built on Linux. If bindgen cannot find Newlib headers, see the [ARM include paths](docs/Portierung.md#5-aus-dem-quellcode-bauen).
+Use stable Rust with rustfmt, Python 3.11+, Git, ARM GNU binutils, arm-none-eabi-gcc with Newlib, and libclang with ARM headers. The release was built on Linux. If bindgen cannot find Newlib headers, see the [ARM include paths](docs/porting.md#arm-include-paths).
 
 ```sh
 rustup target add thumbv7em-none-eabihf
